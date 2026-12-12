@@ -39,6 +39,7 @@
   .door { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
   .door h2 { font-size: clamp(13px, 3.6vw, 18px); margin: 0; }
   .door { flex-wrap: wrap; }
+  .door .lv { font-size: clamp(10px, 2.6vw, 12px); font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e8b53a; color: #3a2a00; white-space: nowrap; }
   .door .open { font-size: clamp(10px, 2.6vw, 12px); font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--line); color: var(--muted); }
   .door .open.on { background: var(--work); color: #fff; }
   .room { position: relative; width: 100%; aspect-ratio: 4 / 3.3; border-radius: 12px; overflow: hidden; border: 3px solid var(--wall-edge);
@@ -218,7 +219,10 @@
 
       const wrap = el("section", "room-wrap");
       const door = el("div", "door");
-      door.append(el("h2", null, label), el("span", "open" + (anyWorking ? " on" : ""), anyWorking ? "会議中" : "お休み中"));
+      const meetings = Number.isInteger(data.departments && data.departments[key] && data.departments[key].meetings) ? data.departments[key].meetings : 0;
+      const lv = el("span", "lv", "Lv." + (1 + meetings));
+      lv.title = "会議 " + meetings + " 回";
+      door.append(el("h2", null, label), lv, el("span", "open" + (anyWorking ? " on" : ""), anyWorking ? "会議中" : "お休み中"));
 
       const room = el("div", "room" + (anyWorking ? "" : " closed"));
       room.setAttribute("role", "img");

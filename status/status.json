@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-12T23:57:42+09:00",
+  "updated_at": "2026-12-13T00:25:47+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
+      "meetings": 1,
       "members": {
         "ceo": {
           "state": "done",
@@ -24,6 +25,7 @@
     },
     "ebay": {
       "label": "eBay部門",
+      "meetings": 2,
       "members": {
         "ceo": {
           "state": "done",
@@ -45,27 +47,29 @@
     },
     "agri": {
       "label": "農業部門",
+      "meetings": 0,
       "members": {
         "ceo": {
           "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "since": "2026-12-13T00:25:47+09:00"
         },
         "researcher": {
           "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "since": "2026-12-13T00:25:47+09:00"
         },
         "advocate": {
           "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "since": "2026-12-13T00:25:47+09:00"
         },
         "critic": {
           "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "since": "2026-12-13T00:25:47+09:00"
         }
       }
     },
     "invest": {
       "label": "投資部門",
+      "meetings": 0,
       "members": {
         "ceo": {
           "state": "idle",
@@ -87,6 +91,7 @@
     },
     "newbiz": {
       "label": "新規事業立ち上げ部門",
+      "meetings": 0,
       "members": {
         "ceo": {
           "state": "idle",
