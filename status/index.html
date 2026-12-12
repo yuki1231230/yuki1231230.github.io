@@ -30,12 +30,18 @@
   h2 .dept-state.working { background: var(--work-bg); color: var(--work); }
   .member { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
   .member:first-of-type { border-top: 0; }
-  .face { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--idle-bg); position: relative; }
+  .face { width: 60px; height: 60px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--idle-bg); position: relative; }
+  .face svg { width: 52px; height: 52px; shape-rendering: crispEdges; display: block; }
+  .member.idle .face svg { opacity: .55; }
+  .member.working .face .legA { animation: stepA .5s steps(1) infinite; }
+  .member.working .face .legB { animation: stepB .5s steps(1) infinite; }
+  @keyframes stepA { 50% { transform: translateY(-1px); } }
+  @keyframes stepB { 0% { transform: translateY(-1px); } 50% { transform: none; } }
   .member.working .face { background: var(--work-bg); animation: bob 1.2s ease-in-out infinite; }
   .member.done .face { background: var(--done-bg); }
   .member.working .face::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--work); border: 2px solid var(--card); }
   @keyframes bob { 50% { transform: translateY(-3px); } }
-  @media (prefers-reduced-motion: reduce) { .member.working .face { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .member.working .face, .member.working .face .legA, .member.working .face .legB { animation: none; } }
   .who { flex: 1; min-width: 0; }
   .who b { display: block; font-size: 15px; }
   .who small { color: var(--muted); font-size: 12px; }
@@ -56,11 +62,57 @@
 <script>
   // 表示するのは「部門・誰が・いつ・状態」だけ
   const ROLES = [
-    ["ceo", "社長", "👑", "議論を聞いて決める"],
-    ["researcher", "調べる係", "🔍", "データを集める"],
-    ["advocate", "推す係", "📣", "案を出して推す"],
-    ["critic", "反対する係", "🛡️", "弱点を指摘する"],
+    ["ceo", "社長", "議論を聞いて決める"],
+    ["researcher", "調べる係", "データを集める"],
+    ["advocate", "推す係", "案を出して推す"],
+    ["critic", "反対する係", "弱点を指摘する"],
   ];
+
+  // ドット絵のキャラ（14×11マス）。B=体 E=目 L=足 / 役割ごとの小物: C=王冠 G=虫めがね P=メガホン S=盾
+  const BODY = [
+    "..............",
+    "..............",
+    "..............",
+    "....BBBBBB....",
+    "...BBBBBBBB...",
+    "...BBEBBEBB...",
+    ".BBBBBBBBBBBB.",
+    "...BBBBBBBB...",
+    "...L.L..L.L...",
+    "...L.L..L.L...",
+    "..............",
+  ];
+  const PROPS = {
+    ceo:        { 0: "....C.CC.C....", 1: "....CCCCCC...." },
+    researcher: { 2: "...........GG.", 3: "..........G..G", 4: "...........GG.", 5: "...........G.." },
+    advocate:   { 2: "P.............", 3: "PP............", 4: "PPP...........", 5: "PP............" },
+    critic:     { 4: "............SS", 5: "............SS", 6: ".............S", 7: "............SS", 8: ".............S" },
+  };
+  const COLORS = { B: "#d9774f", E: "#1d1d1f", L: "#d9774f", C: "#e8b53a", G: "#8fa3b5", P: "#4f8cd6", S: "#4c9a6a" };
+  const NS = "http://www.w3.org/2000/svg";
+
+  function sprite(role, state) {
+    const rows = BODY.map((r, y) => {
+      const prop = (PROPS[role] || {})[y];
+      if (!prop) return r;
+      return [...r].map((c, x) => (prop[x] !== "." ? prop[x] : c)).join("");
+    });
+    if (state === "done") { // 完了: にっこり（目を横長に）
+      rows[5] = rows[5].slice(0, 3) + "BEEBBEEB" + rows[5].slice(11);
+    }
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 14 11");
+    svg.setAttribute("aria-hidden", "true");
+    rows.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c === ".") return;
+      const r = document.createElementNS(NS, "rect");
+      r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", 1); r.setAttribute("height", 1);
+      r.setAttribute("fill", COLORS[c]);
+      if (c === "L") r.setAttribute("class", x === 3 || x === 8 ? "legA" : "legB");
+      svg.append(r);
+    }));
+    return svg;
+  }
   const STATES = { idle: "待機中", working: "作業中", done: "完了" };
   const ORDER = [["sns", "SNS部門", "📱"], ["ebay", "eBay部門", "📦"]];
 
@@ -83,11 +135,13 @@
       const anyWorking = ROLES.some(([r]) => (members[r] || {}).state === "working");
       h.append(el("span", "dept-state" + (anyWorking ? " working" : ""), anyWorking ? "稼働中" : "お休み中"));
       sec.append(h);
-      for (const [r, name, face, job] of ROLES) {
+      for (const [r, name, job] of ROLES) {
         const m = members[r] || {};
         const st = STATES[m.state] ? m.state : "idle";
         const row = el("div", "member " + st);
-        row.append(el("div", "face", face));
+        const face = el("div", "face");
+        face.append(sprite(r, st));
+        row.append(face);
         const who = el("div", "who");
         who.append(el("b", null, name));
         who.append(el("small", null, job + " ・ " + fmt(m.since)));
