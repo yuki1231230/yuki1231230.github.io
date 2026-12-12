@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T23:57:09+09:00",
+  "updated_at": "2026-12-12T23:57:42+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
@@ -82,6 +82,27 @@
         "critic": {
           "state": "idle",
           "since": "2026-12-12T23:57:09+09:00"
+        }
+      }
+    },
+    "newbiz": {
+      "label": "新規事業立ち上げ部門",
+      "members": {
+        "ceo": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:42+09:00"
+        },
+        "researcher": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:42+09:00"
+        },
+        "advocate": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:42+09:00"
+        },
+        "critic": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:42+09:00"
         }
       }
     }
