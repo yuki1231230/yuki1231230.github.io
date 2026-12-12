@@ -28,23 +28,26 @@
   body { margin: 0; background: var(--bg); color: var(--ink);
     font: 16px/1.6 "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
     padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); }
-  main { max-width: 560px; margin: 0 auto; }
+  main { max-width: 1100px; margin: 0 auto; }
+  #depts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 2.5vw, 20px); align-items: start; }
+  #depts > * { min-width: 0; }
   h1 { font-size: 22px; margin: 4px 0 2px; }
   .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
 
   /* 部屋 */
-  .room-wrap { margin-bottom: 22px; }
+  .room-wrap { margin-bottom: 12px; }
   .door { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
-  .door h2 { font-size: 17px; margin: 0; }
-  .door .open { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--line); color: var(--muted); }
+  .door h2 { font-size: clamp(13px, 3.6vw, 18px); margin: 0; }
+  .door { flex-wrap: wrap; }
+  .door .open { font-size: clamp(10px, 2.6vw, 12px); font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--line); color: var(--muted); }
   .door .open.on { background: var(--work); color: #fff; }
-  .room { position: relative; width: 100%; aspect-ratio: 4 / 3.3; border-radius: 14px; overflow: hidden; border: 3px solid var(--wall-edge);
+  .room { position: relative; width: 100%; aspect-ratio: 4 / 3.3; border-radius: 12px; overflow: hidden; border: 3px solid var(--wall-edge);
     background:
       linear-gradient(to bottom, var(--wall) 0 34%, var(--wall-edge) 34% 36%, transparent 36%),
-      repeating-linear-gradient(to bottom, var(--floor) 0 18px, var(--floor-line) 18px 20px); }
+      repeating-linear-gradient(to bottom, var(--floor) 0 9%, var(--floor-line) 9% 10%); }
   .room.closed::after { content: ""; position: absolute; inset: 0; background: var(--dim); pointer-events: none; }
-  .board { position: absolute; left: 25%; width: 50%; top: 5%; height: 21%; background: var(--board); border: 5px solid var(--board-frame); border-radius: 4px;
-    color: var(--board-ink); font-size: clamp(11px, 3.2vw, 15px); font-weight: 700; display: grid; place-items: center; text-align: center; line-height: 1.3; padding: 2px; }
+  .board { position: absolute; left: 25%; width: 50%; top: 5%; height: 21%; background: var(--board); border: 3px solid var(--board-frame); border-radius: 4px;
+    color: var(--board-ink); font-size: clamp(8px, 1.6vw, 15px); font-weight: 700; display: grid; place-items: center; text-align: center; line-height: 1.3; padding: 2px; }
   .clock { position: absolute; left: 6%; top: 8%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #fff; border: 3px solid var(--board-frame); }
   .clock::before, .clock::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; background: #333; transform-origin: bottom; }
   .clock::before { height: 30%; transform: translate(-50%, -100%); }
@@ -66,7 +69,7 @@
   .sprite { width: 100%; position: relative; }
 
   /* ふきだし */
-  .bubble { position: absolute; top: -18%; right: -14%; min-width: 26px; padding: 0 6px; height: 22px; border-radius: 11px; font-size: 13px; font-weight: 800;
+  .bubble { position: absolute; top: -18%; right: -14%; min-width: 1.9em; padding: 0 .4em; height: 1.6em; border-radius: .8em; font-size: clamp(8px, 1.4vw, 13px); font-weight: 800;
     display: grid; place-items: center; background: var(--tag); color: var(--tag-ink); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   .working .bubble { color: var(--work); }
   .done .bubble { color: var(--done); }
@@ -75,21 +78,30 @@
   @keyframes dots { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
 
   /* 机（係の前） */
-  .desk { position: absolute; top: 74%; width: 25%; height: 11%; transform: translateX(-50%); background: var(--desk); border-top: 7px solid var(--desk-top); border-radius: 3px; }
+  .desk { position: absolute; top: 74%; width: 29%; height: 11%; transform: translateX(-50%); background: var(--desk); border-top: 4px solid var(--desk-top); border-radius: 3px; }
   .desk.s1 { left: 20%; } .desk.s2 { left: 50%; } .desk.s3 { left: 80%; }
-  .desk::before { content: ""; position: absolute; left: 66%; width: 28%; bottom: 100%; height: 55%; margin-bottom: 7px; background: var(--screen); border-radius: 3px 3px 0 0; }
+  .desk::before { content: ""; position: absolute; left: 66%; width: 28%; bottom: 100%; height: 55%; margin-bottom: 4px; background: var(--screen); border-radius: 3px 3px 0 0; }
   .desk.on::before { background: var(--screen-on); box-shadow: 0 0 10px var(--screen-on); }
 
   /* 名札 */
-  .tag { margin-top: 2px; padding: 1px 7px; border-radius: 6px; background: var(--tag); color: var(--tag-ink); font-size: clamp(10px, 2.8vw, 12px); font-weight: 700; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .tag { margin-top: 2px; padding: 1px 7px; border-radius: 6px; background: var(--tag); color: var(--tag-ink); font-size: clamp(7px, 1.25vw, 12px); font-weight: 700; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
   .tag i { font-style: normal; font-weight: 800; }
   .tag.working i { color: var(--work); } .tag.done i { color: var(--done); } .tag.idle i { color: var(--idle); }
   .desk .tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; }
 
   /* 下の一覧（時刻） */
-  .log { list-style: none; margin: 8px 2px 0; padding: 0; font-size: 12px; color: var(--muted); display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+  .log { list-style: none; margin: 6px 2px 0; padding: 0; font-size: clamp(10px, 2.4vw, 12px); color: var(--muted); display: grid; gap: 1px; }
   .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 4px; }
   .err { color: var(--work); }
+  .tag .short { display: none; }
+  @media (max-width: 640px) {
+    .tag { padding: 0 4px; font-size: 8px; border-radius: 4px; }
+    .tag .full, .tag i { display: none; }
+    .tag .short { display: inline; }
+    .board { font-size: 8px; border-width: 2px; }
+    .bubble { font-size: 7px; }
+    .clock { border-width: 2px; }
+  }
   @media (prefers-reduced-motion: reduce) { .person.working .sprite, .person.working .legA, .person.working .legB, .working .bubble span { animation: none; } }
 </style>
 </head>
@@ -175,9 +187,10 @@
     if (cls === "ceo") p.append(nameTag(name, st));
     return p;
   }
+  const SHORT = { "社長": "社長", "調べる係": "調べる", "推す係": "推す", "反対する係": "反対" };
   function nameTag(name, st) {
-    const tag = el("div", "tag " + st, name + " ");
-    tag.append(el("i", null, STATES[st]));
+    const tag = el("div", "tag " + st);
+    tag.append(el("span", "full", name + " "), el("span", "short", SHORT[name] || name), el("i", null, STATES[st]));
     return tag;
   }
 
