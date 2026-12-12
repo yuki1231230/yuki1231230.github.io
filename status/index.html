@@ -4,17 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>部門の状況</title>
+<title>部門オフィス</title>
 <style>
   :root {
-    --bg: #f6f4ef; --card: #ffffff; --ink: #1f2328; --muted: #6b7078; --line: #e6e1d8;
-    --idle: #9aa0a6; --idle-bg: #f0f0ef;
-    --work: #c8402f; --work-bg: #fdecea;
-    --done: #2f7d4f; --done-bg: #e7f4ec;
+    --bg: #f3efe7; --ink: #1f2328; --muted: #6b7078; --line: #ddd5c8;
+    --wall: #e9e2d4; --wall-edge: #d7cdbb; --floor: #c99a6b; --floor-line: #b8895c;
+    --board: #2f4a3e; --board-frame: #8a6a48; --board-ink: #e8efe9;
+    --desk: #8c6a4a; --desk-top: #a8825e; --screen: #263241; --screen-on: #6fb6ff;
+    --tag: rgba(255,255,255,.92); --tag-ink: #1f2328;
+    --idle: #8a9096; --work: #c8402f; --done: #2f7d4f;
+    --dim: rgba(20,22,26,.28);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #15171a; --card: #1e2125; --ink: #ebe9e4; --muted: #a2a7ad; --line: #2e3237;
-      --idle: #8a9096; --idle-bg: #262a2f; --work: #ef7a68; --work-bg: #3a2320; --done: #6cc391; --done-bg: #1f3329;
+    :root { --bg: #15171a; --ink: #ebe9e4; --muted: #a2a7ad; --line: #2e3237;
+      --wall: #3a3a44; --wall-edge: #30303a; --floor: #6b4e36; --floor-line: #5c412c;
+      --board: #1f3a2f; --board-frame: #6a5038; --board-ink: #cfe0d5;
+      --desk: #5a4330; --desk-top: #735842; --screen: #10151c; --screen-on: #4f9be0;
+      --tag: rgba(30,33,37,.92); --tag-ink: #ebe9e4;
+      --idle: #8a9096; --work: #ef7a68; --done: #6cc391; --dim: rgba(0,0,0,.35);
       color-scheme: dark; }
   }
   * { box-sizing: border-box; }
@@ -23,38 +30,72 @@
     padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); }
   main { max-width: 560px; margin: 0 auto; }
   h1 { font-size: 22px; margin: 4px 0 2px; }
-  .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 6px; margin-bottom: 16px; }
-  h2 { font-size: 17px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
-  h2 .dept-state { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--idle-bg); color: var(--idle); }
-  h2 .dept-state.working { background: var(--work-bg); color: var(--work); }
-  .member { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
-  .member:first-of-type { border-top: 0; }
-  .face { width: 60px; height: 60px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--idle-bg); position: relative; }
-  .face svg { width: 52px; height: 52px; shape-rendering: crispEdges; display: block; }
-  .member.idle .face svg { opacity: .55; }
-  .member.working .face .legA { animation: stepA .5s steps(1) infinite; }
-  .member.working .face .legB { animation: stepB .5s steps(1) infinite; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+
+  /* 部屋 */
+  .room-wrap { margin-bottom: 22px; }
+  .door { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+  .door h2 { font-size: 17px; margin: 0; }
+  .door .open { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--line); color: var(--muted); }
+  .door .open.on { background: var(--work); color: #fff; }
+  .room { position: relative; width: 100%; aspect-ratio: 4 / 3.3; border-radius: 14px; overflow: hidden; border: 3px solid var(--wall-edge);
+    background:
+      linear-gradient(to bottom, var(--wall) 0 34%, var(--wall-edge) 34% 36%, transparent 36%),
+      repeating-linear-gradient(to bottom, var(--floor) 0 18px, var(--floor-line) 18px 20px); }
+  .room.closed::after { content: ""; position: absolute; inset: 0; background: var(--dim); pointer-events: none; }
+  .board { position: absolute; left: 25%; width: 50%; top: 5%; height: 21%; background: var(--board); border: 5px solid var(--board-frame); border-radius: 4px;
+    color: var(--board-ink); font-size: clamp(11px, 3.2vw, 15px); font-weight: 700; display: grid; place-items: center; text-align: center; line-height: 1.3; padding: 2px; }
+  .clock { position: absolute; left: 6%; top: 8%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #fff; border: 3px solid var(--board-frame); }
+  .clock::before, .clock::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; background: #333; transform-origin: bottom; }
+  .clock::before { height: 30%; transform: translate(-50%, -100%); }
+  .clock::after { height: 38%; transform: translate(-50%, -100%) rotate(100deg); }
+
+  /* 人 */
+  .person { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translateX(-50%); }
+  .person svg { width: 100%; height: auto; shape-rendering: crispEdges; display: block; }
+  .person.ceo { left: 50%; top: 27%; width: 20%; }
+  .person.staff { top: 56%; width: 19%; }
+  .person.s1 { left: 20%; } .person.s2 { left: 50%; } .person.s3 { left: 80%; }
+  .person.idle svg { opacity: .6; }
+  .person.working .sprite { animation: bob 1.1s ease-in-out infinite; }
+  .person.working .legA { animation: stepA .5s steps(1) infinite; }
+  .person.working .legB { animation: stepB .5s steps(1) infinite; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
   @keyframes stepA { 50% { transform: translateY(-1px); } }
   @keyframes stepB { 0% { transform: translateY(-1px); } 50% { transform: none; } }
-  .member.working .face { background: var(--work-bg); animation: bob 1.2s ease-in-out infinite; }
-  .member.done .face { background: var(--done-bg); }
-  .member.working .face::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--work); border: 2px solid var(--card); }
-  @keyframes bob { 50% { transform: translateY(-3px); } }
-  @media (prefers-reduced-motion: reduce) { .member.working .face, .member.working .face .legA, .member.working .face .legB { animation: none; } }
-  .who { flex: 1; min-width: 0; }
-  .who b { display: block; font-size: 15px; }
-  .who small { color: var(--muted); font-size: 12px; }
-  .badge { flex: none; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--idle-bg); color: var(--idle); }
-  .working .badge { background: var(--work-bg); color: var(--work); }
-  .done .badge { background: var(--done-bg); color: var(--done); }
-  .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 8px; }
+  .sprite { width: 100%; position: relative; }
+
+  /* ふきだし */
+  .bubble { position: absolute; top: -18%; right: -14%; min-width: 26px; padding: 0 6px; height: 22px; border-radius: 11px; font-size: 13px; font-weight: 800;
+    display: grid; place-items: center; background: var(--tag); color: var(--tag-ink); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .working .bubble { color: var(--work); }
+  .done .bubble { color: var(--done); }
+  .idle .bubble { color: var(--idle); font-weight: 600; }
+  .working .bubble span { display: inline-block; animation: dots 1.2s infinite; }
+  @keyframes dots { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+
+  /* 机（係の前） */
+  .desk { position: absolute; top: 74%; width: 25%; height: 11%; transform: translateX(-50%); background: var(--desk); border-top: 7px solid var(--desk-top); border-radius: 3px; }
+  .desk.s1 { left: 20%; } .desk.s2 { left: 50%; } .desk.s3 { left: 80%; }
+  .desk::before { content: ""; position: absolute; left: 66%; width: 28%; bottom: 100%; height: 55%; margin-bottom: 7px; background: var(--screen); border-radius: 3px 3px 0 0; }
+  .desk.on::before { background: var(--screen-on); box-shadow: 0 0 10px var(--screen-on); }
+
+  /* 名札 */
+  .tag { margin-top: 2px; padding: 1px 7px; border-radius: 6px; background: var(--tag); color: var(--tag-ink); font-size: clamp(10px, 2.8vw, 12px); font-weight: 700; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .tag i { font-style: normal; font-weight: 800; }
+  .tag.working i { color: var(--work); } .tag.done i { color: var(--done); } .tag.idle i { color: var(--idle); }
+  .desk .tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; }
+
+  /* 下の一覧（時刻） */
+  .log { list-style: none; margin: 8px 2px 0; padding: 0; font-size: 12px; color: var(--muted); display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+  .note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 4px; }
   .err { color: var(--work); }
+  @media (prefers-reduced-motion: reduce) { .person.working .sprite, .person.working .legA, .person.working .legB, .working .bubble span { animation: none; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>部門の状況</h1>
+  <h1>部門オフィス</h1>
   <p class="sub" id="updated">読み込み中…</p>
   <div id="depts"></div>
   <p class="note">30秒ごとに自動で更新します</p>
@@ -62,11 +103,14 @@
 <script>
   // 表示するのは「部門・誰が・いつ・状態」だけ
   const ROLES = [
-    ["ceo", "社長", "議論を聞いて決める"],
-    ["researcher", "調べる係", "データを集める"],
-    ["advocate", "推す係", "案を出して推す"],
-    ["critic", "反対する係", "弱点を指摘する"],
+    ["ceo", "社長"],
+    ["researcher", "調べる係"],
+    ["advocate", "推す係"],
+    ["critic", "反対する係"],
   ];
+  const STATES = { idle: "待機中", working: "作業中", done: "完了" };
+  const BUBBLE = { idle: "zzz", working: "•••", done: "✓" };
+  const ORDER = [["sns", "SNS部門"], ["ebay", "eBay部門"]];
 
   // ドット絵のキャラ（14×11マス）。B=体 E=目 L=足 / 役割ごとの小物: C=王冠 G=虫めがね P=メガホン S=盾
   const BODY = [
@@ -97,9 +141,7 @@
       if (!prop) return r;
       return [...r].map((c, x) => (prop[x] !== "." ? prop[x] : c)).join("");
     });
-    if (state === "done") { // 完了: にっこり（目を横長に）
-      rows[5] = rows[5].slice(0, 3) + "BEEBBEEB" + rows[5].slice(11);
-    }
+    if (state === "done") rows[5] = rows[5].slice(0, 3) + "BEEBBEEB" + rows[5].slice(11); // にっこり
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 14 11");
     svg.setAttribute("aria-hidden", "true");
@@ -113,8 +155,6 @@
     }));
     return svg;
   }
-  const STATES = { idle: "待機中", working: "作業中", done: "完了" };
-  const ORDER = [["sns", "SNS部門", "📱"], ["ebay", "eBay部門", "📦"]];
 
   function fmt(t) {
     if (!t) return "—";
@@ -124,31 +164,54 @@
   }
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  function person(role, name, st, cls) {
+    const p = el("div", "person " + cls + " " + st);
+    const s = el("div", "sprite");
+    s.append(sprite(role, st));
+    const b = el("div", "bubble");
+    if (st === "working") b.append(el("span", null, BUBBLE[st])); else b.textContent = BUBBLE[st];
+    s.append(b);
+    p.append(s);
+    if (cls === "ceo") p.append(nameTag(name, st));
+    return p;
+  }
+  function nameTag(name, st) {
+    const tag = el("div", "tag " + st, name + " ");
+    tag.append(el("i", null, STATES[st]));
+    return tag;
+  }
+
   function render(data) {
     document.getElementById("updated").textContent = "最終更新: " + fmt(data.updated_at);
     const root = document.getElementById("depts");
     root.replaceChildren();
-    for (const [key, label, icon] of ORDER) {
+    for (const [key, label] of ORDER) {
       const members = (data.departments && data.departments[key] && data.departments[key].members) || {};
-      const sec = el("section");
-      const h = el("h2", null, icon + " " + label);
-      const anyWorking = ROLES.some(([r]) => (members[r] || {}).state === "working");
-      h.append(el("span", "dept-state" + (anyWorking ? " working" : ""), anyWorking ? "稼働中" : "お休み中"));
-      sec.append(h);
-      for (const [r, name, job] of ROLES) {
-        const m = members[r] || {};
-        const st = STATES[m.state] ? m.state : "idle";
-        const row = el("div", "member " + st);
-        const face = el("div", "face");
-        face.append(sprite(r, st));
-        row.append(face);
-        const who = el("div", "who");
-        who.append(el("b", null, name));
-        who.append(el("small", null, job + " ・ " + fmt(m.since)));
-        row.append(who, el("span", "badge", STATES[st]));
-        sec.append(row);
-      }
-      root.append(sec);
+      const state = r => (STATES[(members[r] || {}).state] ? members[r].state : "idle");
+      const anyWorking = ROLES.some(([r]) => state(r) === "working");
+
+      const wrap = el("section", "room-wrap");
+      const door = el("div", "door");
+      door.append(el("h2", null, label), el("span", "open" + (anyWorking ? " on" : ""), anyWorking ? "会議中" : "お休み中"));
+
+      const room = el("div", "room" + (anyWorking ? "" : " closed"));
+      room.setAttribute("role", "img");
+      room.setAttribute("aria-label", label + "の部屋: " + ROLES.map(([r, n]) => n + " " + STATES[state(r)]).join("、"));
+      room.append(el("div", "clock"), el("div", "board", anyWorking ? label + "\n会議中" : label));
+      room.querySelector(".board").style.whiteSpace = "pre-line";
+      room.append(person("ceo", "社長", state("ceo"), "ceo"));
+      ROLES.slice(1).forEach(([r, n], i) => {
+        const st = state(r);
+        room.append(person(r, n, st, "staff s" + (i + 1)));
+        const desk = el("div", "desk s" + (i + 1) + (st === "working" ? " on" : ""));
+        desk.append(nameTag(n, st));
+        room.append(desk);
+      });
+
+      const log = el("ul", "log");
+      ROLES.forEach(([r, n]) => log.append(el("li", null, n + "：" + STATES[state(r)] + "（" + fmt((members[r] || {}).since) + "）")));
+      wrap.append(door, room, log);
+      root.append(wrap);
     }
   }
 
