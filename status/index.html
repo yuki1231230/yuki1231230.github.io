@@ -110,7 +110,7 @@
   <h1>部門オフィス</h1>
   <p class="sub" id="updated">読み込み中…</p>
   <div id="depts"></div>
-  <p class="note">30秒ごとに自動で更新します</p>
+  <p class="note">30秒ごとに最新の状況を確かめています（部門が動いていないときは、変わりません）</p>
 </main>
 <script>
   // 表示するのは「部門・誰が・いつ・状態」だけ
@@ -195,7 +195,7 @@
   }
 
   function render(data) {
-    document.getElementById("updated").textContent = "最終更新: " + fmt(data.updated_at);
+    document.getElementById("updated").textContent = "最後に誰かが動いた時刻: " + fmt(data.updated_at);
     const root = document.getElementById("depts");
     root.replaceChildren();
     for (const [key, label] of ORDER) {
