@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T21:35:16+09:00",
+  "updated_at": "2026-12-12T23:57:09+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
@@ -27,19 +27,61 @@
       "members": {
         "ceo": {
           "state": "done",
-          "since": "2026-12-12T21:35:16+09:00"
+          "since": "2026-12-12T23:52:49+09:00"
         },
         "researcher": {
           "state": "done",
-          "since": "2026-12-12T21:30:56+09:00"
+          "since": "2026-12-12T21:49:07+09:00"
         },
         "advocate": {
           "state": "done",
-          "since": "2026-12-12T21:33:34+09:00"
+          "since": "2026-12-12T21:52:15+09:00"
         },
         "critic": {
           "state": "done",
-          "since": "2026-12-12T21:34:00+09:00"
+          "since": "2026-12-12T21:53:10+09:00"
+        }
+      }
+    },
+    "agri": {
+      "label": "農業部門",
+      "members": {
+        "ceo": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
+        },
+        "researcher": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
+        },
+        "advocate": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
+        },
+        "critic": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
+        }
+      }
+    },
+    "invest": {
+      "label": "投資部門",
+      "members": {
+        "ceo": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
+        },
+        "researcher": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
+        },
+        "advocate": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
+        },
+        "critic": {
+          "state": "idle",
+          "since": "2026-12-12T23:57:09+09:00"
         }
       }
     }
