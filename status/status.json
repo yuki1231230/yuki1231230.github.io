@@ -1,113 +1,113 @@
 {
-  "updated_at": "2026-12-13T00:25:47+09:00",
+  "updated_at": "2026-12-13T09:32:16+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
-      "meetings": 1,
+      "meetings": 2,
       "members": {
         "ceo": {
           "state": "done",
-          "since": "2026-12-12T20:02:49+09:00"
+          "since": "2026-12-13T09:32:10+09:00"
         },
         "researcher": {
           "state": "done",
-          "since": "2026-12-12T19:58:05+09:00"
+          "since": "2026-12-13T09:30:09+09:00"
         },
         "advocate": {
           "state": "done",
-          "since": "2026-12-12T20:00:03+09:00"
+          "since": "2026-12-13T09:30:39+09:00"
         },
         "critic": {
           "state": "done",
-          "since": "2026-12-12T20:00:31+09:00"
+          "since": "2026-12-13T09:31:17+09:00"
         }
       }
     },
     "ebay": {
       "label": "eBay部門",
-      "meetings": 2,
+      "meetings": 3,
       "members": {
         "ceo": {
           "state": "done",
-          "since": "2026-12-12T23:52:49+09:00"
+          "since": "2026-12-13T09:32:16+09:00"
         },
         "researcher": {
           "state": "done",
-          "since": "2026-12-12T21:49:07+09:00"
+          "since": "2026-12-13T09:30:30+09:00"
         },
         "advocate": {
           "state": "done",
-          "since": "2026-12-12T21:52:15+09:00"
+          "since": "2026-12-13T09:31:07+09:00"
         },
         "critic": {
           "state": "done",
-          "since": "2026-12-12T21:53:10+09:00"
+          "since": "2026-12-13T09:31:36+09:00"
         }
       }
     },
     "agri": {
       "label": "農業部門",
-      "meetings": 0,
+      "meetings": 1,
       "members": {
         "ceo": {
-          "state": "idle",
-          "since": "2026-12-13T00:25:47+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:31:54+09:00"
         },
         "researcher": {
-          "state": "idle",
-          "since": "2026-12-13T00:25:47+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:30:20+09:00"
         },
         "advocate": {
-          "state": "idle",
-          "since": "2026-12-13T00:25:47+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:30:47+09:00"
         },
         "critic": {
-          "state": "idle",
-          "since": "2026-12-13T00:25:47+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:31:17+09:00"
         }
       }
     },
     "invest": {
       "label": "投資部門",
-      "meetings": 0,
+      "meetings": 1,
       "members": {
         "ceo": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:31:41+09:00"
         },
         "researcher": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:30:04+09:00"
         },
         "advocate": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:30:35+09:00"
         },
         "critic": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:09+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:31:07+09:00"
         }
       }
     },
     "newbiz": {
       "label": "新規事業立ち上げ部門",
-      "meetings": 0,
+      "meetings": 2,
       "members": {
         "ceo": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:42+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:32:05+09:00"
         },
         "researcher": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:42+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:30:30+09:00"
         },
         "advocate": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:42+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:30:58+09:00"
         },
         "critic": {
-          "state": "idle",
-          "since": "2026-12-12T23:57:42+09:00"
+          "state": "done",
+          "since": "2026-12-13T09:31:27+09:00"
         }
       }
     }
