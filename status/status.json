@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T09:32:16+09:00",
+  "updated_at": "2026-12-17T23:34:41+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
@@ -25,23 +25,23 @@
     },
     "ebay": {
       "label": "eBay部門",
-      "meetings": 3,
+      "meetings": 7,
       "members": {
         "ceo": {
           "state": "done",
-          "since": "2026-12-13T09:32:16+09:00"
+          "since": "2026-12-17T23:34:41+09:00"
         },
         "researcher": {
           "state": "done",
-          "since": "2026-12-13T09:30:30+09:00"
+          "since": "2026-12-17T23:29:58+09:00"
         },
         "advocate": {
           "state": "done",
-          "since": "2026-12-13T09:31:07+09:00"
+          "since": "2026-12-17T23:30:47+09:00"
         },
         "critic": {
           "state": "done",
-          "since": "2026-12-13T09:31:36+09:00"
+          "since": "2026-12-17T23:31:16+09:00"
         }
       }
     },
