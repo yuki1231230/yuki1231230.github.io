@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T21:55:29+09:00",
+  "updated_at": "2026-12-26T00:29:08+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
@@ -25,23 +25,23 @@
     },
     "ebay": {
       "label": "eBay部門",
-      "meetings": 8,
+      "meetings": 9,
       "members": {
         "ceo": {
-          "state": "done",
-          "since": "2026-12-24T23:27:25+09:00"
+          "state": "idle",
+          "since": "2026-12-26T00:15:15+09:00"
         },
         "researcher": {
           "state": "done",
-          "since": "2026-12-24T23:22:01+09:00"
+          "since": "2026-12-26T00:29:08+09:00"
         },
         "advocate": {
-          "state": "done",
-          "since": "2026-12-24T23:22:55+09:00"
+          "state": "idle",
+          "since": "2026-12-26T00:15:15+09:00"
         },
         "critic": {
-          "state": "done",
-          "since": "2026-12-24T23:23:25+09:00"
+          "state": "idle",
+          "since": "2026-12-26T00:15:15+09:00"
         }
       }
     },
@@ -108,6 +108,28 @@
         "critic": {
           "state": "done",
           "since": "2026-12-13T09:31:27+09:00"
+        }
+      }
+    },
+    "yuki": {
+      "label": "YUKI社長（全社）",
+      "meetings": 1,
+      "members": {
+        "ceo": {
+          "state": "idle",
+          "since": "2026-12-25T22:04:27+09:00"
+        },
+        "researcher": {
+          "state": "idle",
+          "since": "2026-12-25T22:04:27+09:00"
+        },
+        "advocate": {
+          "state": "idle",
+          "since": "2026-12-25T22:04:27+09:00"
+        },
+        "critic": {
+          "state": "idle",
+          "since": "2026-12-25T22:04:27+09:00"
         }
       }
     }
