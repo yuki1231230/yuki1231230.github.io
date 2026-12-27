@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T00:29:08+09:00",
+  "updated_at": "2026-12-27T20:54:15+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
@@ -28,20 +28,20 @@
       "meetings": 9,
       "members": {
         "ceo": {
-          "state": "idle",
-          "since": "2026-12-26T00:15:15+09:00"
+          "state": "working",
+          "since": "2026-12-27T20:54:15+09:00"
         },
         "researcher": {
           "state": "done",
-          "since": "2026-12-26T00:29:08+09:00"
+          "since": "2026-12-27T20:54:15+09:00"
         },
         "advocate": {
           "state": "idle",
-          "since": "2026-12-26T00:15:15+09:00"
+          "since": "2026-12-27T20:48:12+09:00"
         },
         "critic": {
           "state": "idle",
-          "since": "2026-12-26T00:15:15+09:00"
+          "since": "2026-12-27T20:48:12+09:00"
         }
       }
     },
