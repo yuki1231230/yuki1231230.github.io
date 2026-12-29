@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T20:54:15+09:00",
+  "updated_at": "2026-12-27T21:04:38+09:00",
   "departments": {
     "sns": {
       "label": "SNS部門",
@@ -25,11 +25,11 @@
     },
     "ebay": {
       "label": "eBay部門",
-      "meetings": 9,
+      "meetings": 10,
       "members": {
         "ceo": {
-          "state": "working",
-          "since": "2026-12-27T20:54:15+09:00"
+          "state": "done",
+          "since": "2026-12-27T21:04:38+09:00"
         },
         "researcher": {
           "state": "done",
